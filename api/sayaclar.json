@@ -18,15 +18,15 @@
     "GBP": 66.062103314
   },
   "ratesSource": "freecurrencyapi",
-  "ratesUpdatedAt": "2026-12-26T10:03:39.938Z",
-  "generatedAt": "2026-12-26T10:03:39.938Z",
+  "ratesUpdatedAt": "2026-12-26T10:32:53.820Z",
+  "generatedAt": "2026-12-26T10:32:53.820Z",
   "counters": {
-    "TRY": 3319,
-    "USD": 1659,
-    "EUR": 1106,
-    "GBP": 829
+    "TRY": 5073,
+    "USD": 2536,
+    "EUR": 1691,
+    "GBP": 1268
   },
-  "totalTRY": 204961.28,
-  "totalTRYText": "204961.28",
+  "totalTRY": 313378.73,
+  "totalTRYText": "313378.73",
   "formul": "elapsedMs = Date.now() - Date.parse(startedAt); elapsedSeconds = Math.floor(elapsedMs / 1000); formatted = SS:DD:SS; counters[k] = Math.floor(elapsedMs / counterIntervalsMs[k]); totalTRY = counters.TRY + counters.USD*rates.USD + counters.EUR*rates.EUR + counters.GBP*rates.GBP"
 }
