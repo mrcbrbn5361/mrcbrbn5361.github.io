@@ -1,0 +1,20 @@
+{
+  "api": "kronometre-api",
+  "mode": "static",
+  "static": true,
+  "version": "1.0.0",
+  "aciklama": "GitHub Pages üzerinde çalışan salt okunur API. Güncel değerler startedAt ve counterIntervalsMs kullanılarak istemcide hesaplanır; aşağıdaki formatted/counters/totalTRY alanları generatedAt anındaki anlık görüntüdür.",
+  "running": true,
+  "startedAt": "2026-12-26T09:08:20.814Z",
+  "counterIntervalsMs": {
+    "TRY": 1000,
+    "USD": 2000,
+    "EUR": 3000,
+    "GBP": 4000
+  },
+  "generatedAt": "2026-12-26T10:03:39.938Z",
+  "elapsedMs": 3319124,
+  "elapsedSeconds": 3319,
+  "formatted": "00:55:19",
+  "formul": "elapsedMs = Date.now() - Date.parse(startedAt); elapsedSeconds = Math.floor(elapsedMs / 1000); formatted = SS:DD:SS; counters[k] = Math.floor(elapsedMs / counterIntervalsMs[k]); totalTRY = counters.TRY + counters.USD*rates.USD + counters.EUR*rates.EUR + counters.GBP*rates.GBP"
+}

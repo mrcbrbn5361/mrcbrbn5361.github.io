@@ -1,0 +1,54 @@
+{
+  "api": "kronometre-api",
+  "mode": "static",
+  "static": true,
+  "version": "1.0.0",
+  "aciklama": "GitHub Pages üzerinde çalışan salt okunur statik API. Sunucu yoktur; kronometre ve sayaçlar istemcide startedAt ve counterIntervalsMs ile hesaplanır. Uzantısız yollar da (ör. /api/durum) aynı dosyayı döndürür; kanonik yollar .json uzantılıdır.",
+  "saltOkunur": true,
+  "desteklenmeyenler": [
+    "POST /api/sifirla",
+    "POST /api/durdur",
+    "POST /api/baslat",
+    "POST /api/kur/yenile",
+    "GET /api/akis (statik akış)"
+  ],
+  "formul": "elapsedMs = Date.now() - Date.parse(startedAt); elapsedSeconds = Math.floor(elapsedMs / 1000); formatted = SS:DD:SS; counters[k] = Math.floor(elapsedMs / counterIntervalsMs[k]); totalTRY = counters.TRY + counters.USD*rates.USD + counters.EUR*rates.EUR + counters.GBP*rates.GBP",
+  "uclar": [
+    {
+      "metot": "GET",
+      "yol": "/api/durum.json",
+      "aciklama": "Tam durum: startedAt, aralıklar, kurlar, anlık görüntü"
+    },
+    {
+      "metot": "GET",
+      "yol": "/api/kronometre.json",
+      "aciklama": "Kronometre: startedAt + aralıklar + anlık görüntü"
+    },
+    {
+      "metot": "GET",
+      "yol": "/api/sayaclar.json",
+      "aciklama": "Sayaçlar, kurlar, toplam + anlık görüntü"
+    },
+    {
+      "metot": "GET",
+      "yol": "/api/kur.json",
+      "aciklama": "Döviz kurları (TRY karşılığı)"
+    },
+    {
+      "metot": "GET",
+      "yol": "/api/saglik.json",
+      "aciklama": "Servis durumu"
+    },
+    {
+      "metot": "GET",
+      "yol": "/api/index.json",
+      "aciklama": "Bu doküman"
+    }
+  ],
+  "ornekler": [
+    "curl https://mrcbrbn5361.github.io/api/durum.json",
+    "curl https://mrcbrbn5361.github.io/api/kur.json",
+    "node cli.js izle --api https://mrcbrbn5361.github.io",
+    "KRONOMETRE_API=https://mrcbrbn5361.github.io python ornekler/python.py --izle"
+  ]
+}

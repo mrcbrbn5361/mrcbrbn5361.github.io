@@ -1,0 +1,15 @@
+{
+  "api": "kronometre-api",
+  "mode": "static",
+  "static": true,
+  "version": "1.0.0",
+  "aciklama": "Statik API: kurlar son güncelleme anındaki değerlerdir. rates.USD = 1 USD kaç TRY; rates.EUR = 1 EUR kaç TRY; rates.GBP = 1 GBP kaç TRY",
+  "rates": {
+    "USD": 51.6130087181,
+    "EUR": 55.3804802007,
+    "GBP": 66.062103314
+  },
+  "ratesSource": "freecurrencyapi",
+  "ratesUpdatedAt": "2026-12-26T10:03:39.938Z",
+  "generatedAt": "2026-12-26T10:03:39.938Z"
+}

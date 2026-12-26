@@ -64,6 +64,16 @@
       let usdToTry = 0;
       let eurToTry = 0;
       let gbpToTry = 0;
+      let apiMode = false;
+      let staticApi = null;
+      let staticTicker = null;
+
+      // GitHub Pages'te API aynı sitenin altındadır (https://mrcbrbn5361.github.io/api/...).
+      // API_BASE boş bırakıldığında aynı kökteki /api/durum kullanılır; bu hem
+      // GitHub Pages'teki statik API hem de yerel `node server.js` için çalışır.
+      // İsteğe bağlı: farklı bir API sunucusu için adresi buraya yazın.
+      // Örnek: const API_BASE = 'https://kronometre-api.onrender.com';
+      const API_BASE = '';
 
       const tryElement = document.getElementById('try-counter');
       const usdElement = document.getElementById('usd-counter');
@@ -99,46 +109,144 @@
           fetch('https://api.freecurrencyapi.com/v1/latest?apikey=fca_live_uZTLzbNjFW4nf1vEBzVyelJgy1AP6K8Vb869oJmj&currencies=TRY&base_currency=GBP').then(response => response.json())
         ])
         .then(([usdData, eurData, gbpData]) => {
+          if (apiMode) return;
           usdToTry = usdData.data.TRY;
           eurToTry = eurData.data.TRY;
           gbpToTry = gbpData.data.TRY;
           updateCounters();
         })
-        .catch(error => console.error('Error fetching exchange rates:', error));
+        .catch(error => {
+          if (!apiMode) console.error('Error fetching exchange rates:', error);
+        });
       };
 
+      // --- Yerel mod: site tek başına (ör. GitHub Pages) çalışırken ---
       setInterval(() => {
+        if (apiMode) return;
         tryCounter++;
         updateCounters();
       }, 1000);
 
       setInterval(() => {
+        if (apiMode) return;
         usdCounter++;
         updateCounters();
       }, 2000);
 
       setInterval(() => {
+        if (apiMode) return;
         eurCounter++;
         updateCounters();
       }, 3000);
 
       setInterval(() => {
+        if (apiMode) return;
         gbpCounter++;
         updateCounters();
       }, 4000);
 
       setInterval(() => {
+        if (apiMode) return;
         totalSeconds++;
         updateTimer();
       }, 1000);
 
       setInterval(() => {
+        if (apiMode) return;
         fetchExchangeRates();
       }, 300000);
 
       updateCounters();
       updateTimer();
       fetchExchangeRates();
+
+      // --- API modu ---
+      // 1) Statik API (GitHub Pages): değerler startedAt + counterIntervalsMs'den istemcide hesaplanır.
+      // 2) Dinamik API (node server.js): sunucu durumu saniyede bir senkronlanır.
+      const renderStaticState = () => {
+        if (!staticApi) return;
+        const elapsedMs = Math.max(0, Date.now() - staticApi.startedAtMs);
+        tryCounter = Math.floor(elapsedMs / staticApi.intervals.TRY);
+        usdCounter = Math.floor(elapsedMs / staticApi.intervals.USD);
+        eurCounter = Math.floor(elapsedMs / staticApi.intervals.EUR);
+        gbpCounter = Math.floor(elapsedMs / staticApi.intervals.GBP);
+        usdToTry = staticApi.USD;
+        eurToTry = staticApi.EUR;
+        gbpToTry = staticApi.GBP;
+        totalSeconds = Math.floor(elapsedMs / 1000);
+        updateCounters();
+        updateTimer();
+      };
+
+      const applyApiState = (state) => {
+        if (state && (state.mode === 'static' || state.static === true) && state.startedAt) {
+          const startedAtMs = Date.parse(state.startedAt);
+          if (!Number.isFinite(startedAtMs)) return false;
+          const intervals = state.counterIntervalsMs || {};
+          const rates = state.rates || {};
+          staticApi = {
+            startedAtMs,
+            intervals: {
+              TRY: Number(intervals.TRY) || 1000,
+              USD: Number(intervals.USD) || 2000,
+              EUR: Number(intervals.EUR) || 3000,
+              GBP: Number(intervals.GBP) || 4000,
+            },
+            USD: Number(rates.USD) || 0,
+            EUR: Number(rates.EUR) || 0,
+            GBP: Number(rates.GBP) || 0,
+          };
+          apiMode = true;
+          document.documentElement.dataset.kronometreApi = 'statik';
+          if (!staticTicker) {
+            staticTicker = setInterval(renderStaticState, 250);
+          }
+          renderStaticState();
+          return true;
+        }
+        if (!state || !state.counters || !state.rates || typeof state.totalTRY !== 'number') return false;
+        apiMode = true;
+        tryCounter = state.counters.TRY;
+        usdCounter = state.counters.USD;
+        eurCounter = state.counters.EUR;
+        gbpCounter = state.counters.GBP;
+        totalSeconds = state.elapsedSeconds;
+        usdToTry = state.rates.USD;
+        eurToTry = state.rates.EUR;
+        gbpToTry = state.rates.GBP;
+        tryElement.textContent = tryCounter;
+        usdElement.textContent = usdCounter;
+        eurElement.textContent = eurCounter;
+        gbpElement.textContent = gbpCounter;
+        totalTryElement.textContent = state.totalTRY.toFixed(2);
+        timerElement.textContent = state.formatted;
+        document.documentElement.dataset.kronometreApi = 'bagli';
+        return true;
+      };
+
+      const syncWithApi = () => {
+        const apiBase = String(API_BASE || '').replace(/\/+$/, '');
+        const getState = () =>
+          fetch(`${apiBase}/api/durum`, { cache: 'no-store' })
+            .then(response => (response.ok ? response.json() : Promise.reject(new Error('api yok'))))
+            .catch(() =>
+              fetch(`${apiBase}/api/durum.json`, { cache: 'no-store' }).then(response =>
+                response.ok ? response.json() : Promise.reject(new Error('api yok')),
+              ),
+            );
+        return getState()
+          .then(state => applyApiState(state))
+          .catch(() => false);
+      };
+
+      syncWithApi().then(available => {
+        if (!available) return;
+        // Statik API'de sayaçlar istemcide ilerler; kurları tazelemek için 5 dakikada bir yeniden okunur.
+        // Dinamik API'de durum her saniye sunucudan alınır.
+        setInterval(() => {
+          syncWithApi();
+        }, staticApi ? 300000 : 1000);
+      });
     </script><script></script>
   </body>
 </html>

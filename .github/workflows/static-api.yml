@@ -1,0 +1,54 @@
+name: Statik API güncelle
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+    inputs:
+      reset:
+        description: 'Kronometreyi sıfırla (startedAt = şimdi)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: static-api
+  cancel-in-progress: true
+
+jobs:
+  update-static-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Statik API dosyalarını üret
+        env:
+          RESET: ${{ inputs.reset }}
+        run: |
+          if [ "$RESET" = "true" ]; then
+            node scripts/build-static-api.mjs --reset
+          else
+            node scripts/build-static-api.mjs
+          fi
+
+      - name: Değişiklikleri commit et
+        run: |
+          if [ -n "$(git status --porcelain api)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add api
+            git commit -m "chore: statik API güncelle [skip ci]"
+            git push
+          else
+            echo "Değişiklik yok"
+          fi

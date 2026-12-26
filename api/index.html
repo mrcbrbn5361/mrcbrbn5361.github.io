@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kronometre API (Statik · GitHub Pages)</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f0f0; color: #222; margin: 0; padding: 32px 16px; }
+    main { max-width: 900px; margin: 0 auto; background: #fff; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.08); padding: 24px 28px; }
+    h1 { margin-top: 0; font-size: 1.6rem; }
+    h2 { font-size: 1.15rem; margin-top: 28px; }
+    code, pre { background: #f5f5f5; border-radius: 4px; }
+    code { padding: 2px 5px; font-family: Consolas, Menlo, monospace; font-size: .92em; }
+    pre { padding: 12px 14px; overflow-x: auto; font-family: Consolas, Menlo, monospace; font-size: .9rem; line-height: 1.45; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eee; }
+    .note { background: #fff8e1; border-left: 4px solid #f0ad4e; padding: 10px 14px; border-radius: 4px; }
+    a { color: #0366d6; }
+    .muted { color: #666; font-size: .9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Kronometre API <span class="muted">(statik · GitHub Pages)</span></h1>
+  <p>Bu API GitHub Pages üzerinde <strong>salt okunur</strong> çalışır. Sunucu kodu yoktur; kronometre ve sayaçlar <code>startedAt</code> ve <code>counterIntervalsMs</code> alanlarından istemcide hesaplanır.</p>
+  <div class="note">Statik olduğu için <code>sifirla</code>, <code>durdur</code>, <code>baslat</code>, <code>kur/yenile</code> ve canlı <code>/api/akis</code> yoktur. Tam dinamik sürüm için depodaki <code>node server.js</code> kullanılabilir.</div>
+
+  <h2>Uçlar</h2>
+  <table>
+    <tr><th>Yol</th><th>Açıklama</th></tr>
+    <tr><td><a href="https://mrcbrbn5361.github.io/api/durum.json"><code>/api/durum.json</code></a></td><td>Tam durum + hesaplama alanları</td></tr>
+    <tr><td><a href="https://mrcbrbn5361.github.io/api/kronometre.json"><code>/api/kronometre.json</code></a></td><td>Kronometre alanları</td></tr>
+    <tr><td><a href="https://mrcbrbn5361.github.io/api/sayaclar.json"><code>/api/sayaclar.json</code></a></td><td>Sayaçlar, kurlar, toplam</td></tr>
+    <tr><td><a href="https://mrcbrbn5361.github.io/api/kur.json"><code>/api/kur.json</code></a></td><td>Döviz kurları</td></tr>
+    <tr><td><a href="https://mrcbrbn5361.github.io/api/saglik.json"><code>/api/saglik.json</code></a></td><td>Durum</td></tr>
+    <tr><td><a href="https://mrcbrbn5361.github.io/api/index.json"><code>/api/index.json</code></a></td><td>Makine okunur doküman</td></tr>
+  </table>
+  <p class="muted">Uzantısız yollar da çalışır: <code>https://mrcbrbn5361.github.io/api/durum</code> gibi.</p>
+
+  <h2>curl</h2>
+<pre>curl https://mrcbrbn5361.github.io/api/durum.json
+curl https://mrcbrbn5361.github.io/api/kur.json</pre>
+
+  <h2>Hesaplama</h2>
+<pre>elapsedMs = Date.now() - Date.parse(startedAt)
+formatted = SS:DD:SS
+counters[k] = floor(elapsedMs / counterIntervalsMs[k])
+totalTRY = counters.TRY + counters.USD*rates.USD + counters.EUR*rates.EUR + counters.GBP*rates.GBP</pre>
+
+  <h2>Terminal istemcisi</h2>
+<pre>node cli.js izle --api https://mrcbrbn5361.github.io
+node cli.js durum --api https://mrcbrbn5361.github.io
+KRONOMETRE_API=https://mrcbrbn5361.github.io python ornekler/python.py --izle</pre>
+
+  <h2>Son üretilen anlık görüntü</h2>
+  <p class="muted">Üretim: 2026-12-26T10:03:39.938Z · Başlangıç: 2026-12-26T09:08:20.814Z · Kurlar: 2026-12-26T10:03:39.938Z</p>
+<pre>Kronometre : 00:55:19 (3319 saniye)
+Sayaçlar   : TRY=3319  USD=1659  EUR=1106  GBP=829
+Kurlar     : 1 USD = 51.6130 TRY | 1 EUR = 55.3805 TRY | 1 GBP = 66.0621 TRY
+Toplam     : 204961.28 TRY</pre>
+</main>
+</body>
+</html>
