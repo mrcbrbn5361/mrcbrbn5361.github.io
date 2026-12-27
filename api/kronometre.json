@@ -12,9 +12,9 @@
     "EUR": 3000,
     "GBP": 4000
   },
-  "generatedAt": "2026-12-26T10:32:53.820Z",
-  "elapsedMs": 5073006,
-  "elapsedSeconds": 5073,
-  "formatted": "01:24:33",
+  "generatedAt": "2026-12-27T11:15:34.377Z",
+  "elapsedMs": 94033563,
+  "elapsedSeconds": 94033,
+  "formatted": "26:07:13",
   "formul": "elapsedMs = Date.now() - Date.parse(startedAt); elapsedSeconds = Math.floor(elapsedMs / 1000); formatted = SS:DD:SS; counters[k] = Math.floor(elapsedMs / counterIntervalsMs[k]); totalTRY = counters.TRY + counters.USD*rates.USD + counters.EUR*rates.EUR + counters.GBP*rates.GBP"
 }
