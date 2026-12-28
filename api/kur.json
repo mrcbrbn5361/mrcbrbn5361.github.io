@@ -5,11 +5,11 @@
   "version": "1.0.0",
   "aciklama": "Statik API: kurlar son güncelleme anındaki değerlerdir. rates.USD = 1 USD kaç TRY; rates.EUR = 1 EUR kaç TRY; rates.GBP = 1 GBP kaç TRY",
   "rates": {
-    "USD": 51.6130091604,
-    "EUR": 55.3804801107,
-    "GBP": 66.0621030599
+    "USD": 51.6451053043,
+    "EUR": 55.2517092883,
+    "GBP": 66.0318514656
   },
   "ratesSource": "freecurrencyapi",
-  "ratesUpdatedAt": "2026-12-27T11:15:34.377Z",
-  "generatedAt": "2026-12-27T11:15:34.377Z"
+  "ratesUpdatedAt": "2026-12-28T13:23:29.076Z",
+  "generatedAt": "2026-12-28T13:23:29.076Z"
 }
