@@ -13,23 +13,23 @@
     "GBP": 4000
   },
   "rates": {
-    "USD": 51.6881082237,
-    "EUR": 54.9302460862,
-    "GBP": 65.804139681
+    "USD": 51.7933053727,
+    "EUR": 54.8856086318,
+    "GBP": 65.7800418955
   },
   "ratesSource": "freecurrencyapi",
-  "ratesUpdatedAt": "2026-12-30T11:59:22.653Z",
-  "generatedAt": "2026-12-30T11:59:22.653Z",
-  "elapsedMs": 355861839,
-  "elapsedSeconds": 355861,
-  "formatted": "98:51:01",
+  "ratesUpdatedAt": "2026-12-31T12:29:28.003Z",
+  "generatedAt": "2026-12-31T12:29:28.003Z",
+  "elapsedMs": 444067189,
+  "elapsedSeconds": 444067,
+  "formatted": "123:21:07",
   "counters": {
-    "TRY": 355861,
-    "USD": 177930,
-    "EUR": 118620,
-    "GBP": 88965
+    "TRY": 444067,
+    "USD": 222033,
+    "EUR": 148022,
+    "GBP": 111016
   },
-  "totalTRY": 21922817.17,
-  "totalTRYText": "21922817.17",
+  "totalTRY": 27370804.66,
+  "totalTRYText": "27370804.66",
   "formul": "elapsedMs = Date.now() - Date.parse(startedAt); elapsedSeconds = Math.floor(elapsedMs / 1000); formatted = SS:DD:SS; counters[k] = Math.floor(elapsedMs / counterIntervalsMs[k]); totalTRY = counters.TRY + counters.USD*rates.USD + counters.EUR*rates.EUR + counters.GBP*rates.GBP"
 }
